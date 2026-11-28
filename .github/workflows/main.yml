@@ -2,7 +2,12 @@ name: Matrix Added
 
 on: 
   push:
+    tags: 
+      - 'v*'
   pull_request:
+
+permissions: 
+  contents: write
 
 jobs:
   setup:
