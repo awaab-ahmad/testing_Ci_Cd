@@ -34,6 +34,35 @@ class KotlinHello extends StatelessWidget {
             },
             child: Text('Add Numbers'),
           ),
+          const SizedBox(height: 10),
+          ElevatedButton(
+            onPressed: () async {
+              if (kDebugMode) {
+                print(await channel.invokeMethod("device_details"));
+              }
+            },
+            child: Text('Print Android Details'),
+          ),
+          const SizedBox(height: 10),
+          ElevatedButton(
+            onPressed: () async {
+              try {
+                await channel.invokeMethod("error_handling", {'number': 2});
+              } on PlatformException catch (e) {
+                if (kDebugMode) print(e);
+              }
+            },
+            child: Text('Press to check error handling'),
+          ),
+          const SizedBox(height: 10),
+          ElevatedButton(
+            onPressed: () async {
+              await channel.invokeMethod("opening_url", {
+                'url': "https://www.wikipedia.com/",
+              });
+            },
+            child: Text('Open the Amazon'),
+          ),
         ],
       ),
     );
